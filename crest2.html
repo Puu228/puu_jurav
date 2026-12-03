@@ -43,7 +43,7 @@
     transition: background-color 0.5s ease, color 0.5s ease;
   }
 
-  /* АНИМАЦИЯ ЗАГРУЗКИ */
+
   .loader-screen {
     position: fixed; inset: 0; background: var(--bg);
     z-index: 9999; display: flex; align-items: center; justify-content: center;
@@ -65,7 +65,7 @@
   @keyframes growSquare { 0% { transform: scale(0) rotate(-3deg); } 100% { transform: scale(1) rotate(0deg); } }
   @keyframes fadeIn { to { opacity: 1; } }
 
-  /* МЕНЮ */
+
   .main-menu {
     position: fixed; top: 0; left: 0; width: 100%;
     padding: 15px 6vw; display: flex; align-items: center; gap: 30px;
@@ -94,11 +94,11 @@
   }
   .main-menu button.active::after { width: 100%; }
 
-  /* СТРАНИЦЫ */
+
   .page { display: none; padding-top: 100px; }
   .page.active { display: block; }
 
-  /* ГЛАВНАЯ */
+
   .hero {
     min-height: calc(100vh - 100px); position: relative;
     overflow: hidden; display: flex; align-items: center; padding: 5vw;
@@ -133,7 +133,7 @@ nt-weight: 800;
     transition: color 0.5s ease, border-color 0.5s ease;
   }
 
-  /* КОМПОЗИЦИЯ МАЛЕВИЧА */
+
   .malevich-art {
     position: absolute; right: 5vw; top: 50%; transform: translateY(-50%);
     width: 45vw; height: 70vh; z-index: 1; pointer-events: none;
@@ -161,10 +161,10 @@ nt-weight: 800;
   body.dark-theme .malevich-art { display: none; }
   body.dark-theme .dark-art-image { display: block; }
 
-  /* АРХИВ */
+
   .districts-content { padding: 0 5vw 60px 5vw; }
   
-  /* УВЕЛИЧЕННЫЙ ШРИФТ АРХИВ */
+
   .page-title {
     font-size: clamp(60px, 12vw, 160px); font-weight: 800;
     text-transform: uppercase; margin-bottom: 40px;
@@ -198,7 +198,7 @@ nt-weight: 800;
   .folder-info h2 { font-size: clamp(18px, 2vw, 24px); font-weight: 700; text-transform: uppercase; }
   .folder-info .count { font-size: 14px; font-weight: 700; color: var(--red); }
 
-  /* ВНУТРИ ПАПКИ */
+
   .album-header {
     padding: 0 5v
 
@@ -240,7 +240,7 @@ w 30px 5vw; display: flex; justify-content: space-between;
   }
   .photo-card .caption span:last-child { color: var(--red); }
 
-  /* ПОДВАЛ */
+
   .footer { 
     padding: 40px 5vw; background: var(--footer-bg); 
     border-top: 3px solid var(--black); 
@@ -256,7 +256,7 @@ w 30px 5vw; display: flex; justify-content: space-between;
   .footer-links a:last-child { text-align: right; }
   .footer-links a:hover { color: var(--red); }
 
-  /* ЛАЙТБОКС */
+
   .lightbox {
     display: none; position: fixed; inset: 0; z-index: 2000;
     background: var(--bg); align-items: center; justify-content: center; padding: 40px;
@@ -330,7 +330,7 @@ w 30px 5vw; display: flex; justify-content: space-between;
     
     <div class="hero-content">
       <img src="https://i.ibb.co/CKkf8vmR/avito-1793968212827-shot.jpg" alt="Logo" class="hero-icon" id="heroIcon" onclick="toggleTheme()">
-      <!-- УВЕЛИЧЕННЫЙ ТЕКСТ -->
+  
       <h1>PHOTO
 ARCHIVE<span>.</span></h1>
       <div class="text-block">
@@ -342,7 +342,7 @@ ARCHIVE<span>.</span></h1>
 
 <div class="page" id="page-districts">
   <div class="districts-content">
-    <!-- УВЕЛИЧЕННЫЙ АРХИВ -->
+    
     <h1 class="page-title">АРХИВ</h1>
     <div class="folders-grid" id="foldersContainer"></div>
   </div>
@@ -457,7 +457,7 @@ var pageHome = document.getElementById('page-home');
 var pageDistricts = document.getElementById('page-districts');
 var pageAlbum = document.getElementById('page-album');
 
-// ИСПРАВЛЕННАЯ ЛОГИКА ПЕРЕКЛЮЧЕНИЯ
+
 function showPage(page) {
   pageHome.classList.remove('active');
   pageDistricts.classList.remove('active');
