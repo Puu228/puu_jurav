@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PUU — PHOTOARCHIVE</title>
-<!-- Логотип для вкладки (оставляем) -->
-<link rel="icon" type="image/jpeg" href="https://i.ibb.co/CKkf8vmR/avito-1793968212827-shot.jpg">
+<!-- Иконка вкладки -->
+<link rel="icon" type="image/jpeg" href="https://i2.imageban.ru/2026.12.04/d394938d0c440415a8006f334a6c40ab.jpg">
 
 <style>
   :root {
@@ -129,7 +129,7 @@
     transition: color 0.5s ease, border-color 0.5s ease;
   }
 
-  /* КОМПОЗИЦИЯ МАЛЕВИЧА */
+  /* КОМПОЗИЦИЯ МАЛЕВИЧА (СВЕТЛАЯ) */
   .malevich-art {
     position: absolute; right: 5vw; top: 50%; transform: translateY(-50%);
     width: 45vw; height: 70vh; z-index: 1; pointer-events: none;
@@ -148,6 +148,7 @@
   .art-ochre-dot { position: absolute; bottom: 3%; right: 29%; width: 1.5vw; height: 1.5vw; background: var(--ochre); border-radius: 50%; }
   .art-red-rect-h { position: absolute; bottom: 15%; right: 0%; width: 12vw; height: 2.5vw; background: var(--red); }
 
+  /* КАРТИНА ДЛЯ ТЕМНОЙ (ImageBan) */
   .dark-art-image {
     display: none; position: absolute; right: 5vw; top: 50%; transform: translateY(-50%);
     height: 80vh; width: auto; max-width: 50vw; object-fit: contain;
@@ -280,7 +281,8 @@
 </div>
 
 <nav class="main-menu">
-  <img src="https://i.ibb.co/CKkf8vmR/avito-1793968212827-shot.jpg" alt="Logo" class="menu-logo" id="menuIcon" onclick="toggleTheme()">
+  <!-- Аватарка для белой темы (ImageBan) -->
+  <img src="https://i2.imageban.ru/2026.12.04/d394938d0c440415a8006f334a6c40ab.jpg" alt="Logo" class="menu-logo" id="menuIcon" onclick="toggleTheme()">
   <button id="btn-home" class="active">01 Проект</button>
   <button id="btn-districts">02 Архив</button>
 </nav>
@@ -303,11 +305,12 @@
       <div class="art-red-rect-h"></div>
     </div>
 
-    <img src="https://i.ibb.co/Pv4DtSjC/Screenshot-20261129-214841.jpg" alt="Malevich Portrait" class="dark-art-image">
+    <!-- Картина для черного фона (ImageBan) -->
+    <img src="https://i8.imageban.ru/2026.12.04/1567c9c910c2f538cc24b23c360694dc.png" alt="Malevich Portrait" class="dark-art-image">
     
     <div class="hero-content">
-      <img src="https://i.ibb.co/CKkf8vmR/avito-1793968212827-shot.jpg" alt="Logo" class="hero-icon" id="heroIcon" onclick="toggleTheme()">
-      <!-- УВЕЛИЧЕННЫЙ ТЕКСТ -->
+      <!-- Аватарка для белой темы (ImageBan) -->
+      <img src="https://i2.imageban.ru/2026.12.04/d394938d0c440415a8006f334a6c40ab.jpg" alt="Logo" class="hero-icon" id="heroIcon" onclick="toggleTheme()">
       <h1>PHOTO<br>ARCHIVE<span>.</span></h1>
       <div class="text-block">
         Хотел бы сказать пару слов о себе. Я псевдофотограф из Санкт-Петербурга. Надеюсь, что мое "творчество" найдет своего зрителя. Возможно, что мое увлечение фотографией не больше, чем временный гиперфикс. Однако, на данный момент увлечение фотографией это единственное, что доставляет мне удовольствие. Всем спасибо.
@@ -318,7 +321,6 @@
 
 <div class="page" id="page-districts">
   <div class="districts-content">
-    <!-- УВЕЛИЧЕННЫЙ АРХИВ -->
     <h1 class="page-title">АРХИВ</h1>
     <div class="folders-grid" id="foldersContainer"></div>
   </div>
@@ -355,19 +357,22 @@ window.addEventListener('load', function() {
   }, 2000); 
 });
 
+// МАГИЯ ПЕРЕКЛЮЧЕНИЯ ТЕМЫ И ИКОНОК
 var isDark = false;
 function toggleTheme() {
   var iconMenu = document.getElementById('menuIcon');
   var iconHero = document.getElementById('heroIcon');
   
   if (isDark) {
+    // Включаем светлую (ImageBan аватарка)
     document.body.classList.remove('dark-theme');
-    iconMenu.src = "https://i.ibb.co/CKkf8vmR/avito-1793968212827-shot.jpg";
-    iconHero.src = "https://i.ibb.co/CKkf8vmR/avito-1793968212827-shot.jpg";
+    iconMenu.src = "https://i2.imageban.ru/2026.12.04/d394938d0c440415a8006f334a6c40ab.jpg";
+    iconHero.src = "https://i2.imageban.ru/2026.12.04/d394938d0c440415a8006f334a6c40ab.jpg";
   } else {
+    // Включаем темную (ImageBan картина)
     document.body.classList.add('dark-theme');
-    iconMenu.src = "https://i.ibb.co/qFJ3SKWW/Screenshot-20261129-214756.jpg"; 
-    iconHero.src = "https://i.ibb.co/qFJ3SKWW/Screenshot-20261129-214756.jpg";
+    iconMenu.src = "https://i8.imageban.ru/2026.12.04/1567c9c910c2f538cc24b23c360694dc.png"; 
+    iconHero.src = "https://i8.imageban.ru/2026.12.04/1567c9c910c2f538cc24b23c360694dc.png";
   }
   isDark = !isDark;
 }
@@ -433,7 +438,6 @@ var pageHome = document.getElementById('page-home');
 var pageDistricts = document.getElementById('page-districts');
 var pageAlbum = document.getElementById('page-album');
 
-// ИСПРАВЛЕННАЯ ЛОГИКА ПЕРЕКЛЮЧЕНИЯ
 function showPage(page) {
   pageHome.classList.remove('active');
   pageDistricts.classList.remove('active');
@@ -569,4 +573,4 @@ document.addEventListener('keydown', function(e){
 });
 </script>
 </body>
-</html> 
+</html>
