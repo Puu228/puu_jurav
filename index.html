@@ -1,11 +1,10 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PUU — PHOTOARCHIVE</title>
-<!-- Иконка вкладки -->
-<link rel="icon" type="image/jpeg" href="https://i2.imageban.ru/2026.12.04/d394938d0c440415a8006f334a6c40ab.jpg">
+<link rel="icon" type="image/jpeg" href="https://i.ibb.co/CKkf8vmR/avito-1793968212827-shot.jpg">
 
 <style>
   :root {
@@ -88,6 +87,7 @@
   }
   .main-menu button:hover, .main-menu button.active { color: var(--black); }
   
+  /* ИСПРАВЛЕННАЯ ПОЛОСКА */
   .main-menu button::after {
     content: ''; position: absolute; bottom: -2px; left: 0;
     width: 0%; height: 2px; background: var(--red); transition: width 0.3s ease;
@@ -115,8 +115,9 @@
   }
   .hero-icon:hover { transform: scale(1.1); }
 
+  /* УВЕЛИЧЕННЫЙ ШРИФТ PHOTO */
   .hero-content h1 {
-    font-size: clamp(50px, 7vw, 100px); font-weight: 800;
+    font-size: clamp(60px, 9vw, 140px); font-weight: 800;
     line-height: 0.9; text-transform: uppercase; letter-spacing: -2px;
     transition: color 0.5s ease;
   }
@@ -129,7 +130,7 @@
     transition: color 0.5s ease, border-color 0.5s ease;
   }
 
-  /* КОМПОЗИЦИЯ МАЛЕВИЧА (СВЕТЛАЯ) */
+  /* КОМПОЗИЦИЯ МАЛЕВИЧА */
   .malevich-art {
     position: absolute; right: 5vw; top: 50%; transform: translateY(-50%);
     width: 45vw; height: 70vh; z-index: 1; pointer-events: none;
@@ -148,7 +149,6 @@
   .art-ochre-dot { position: absolute; bottom: 3%; right: 29%; width: 1.5vw; height: 1.5vw; background: var(--ochre); border-radius: 50%; }
   .art-red-rect-h { position: absolute; bottom: 15%; right: 0%; width: 12vw; height: 2.5vw; background: var(--red); }
 
-  /* КАРТИНА ДЛЯ ТЕМНОЙ (ImageBan) */
   .dark-art-image {
     display: none; position: absolute; right: 5vw; top: 50%; transform: translateY(-50%);
     height: 80vh; width: auto; max-width: 50vw; object-fit: contain;
@@ -160,12 +160,16 @@
 
   /* АРХИВ */
   .districts-content { padding: 0 5vw 60px 5vw; }
+  
+  /* УВЕЛИЧЕННЫЙ ШРИФТ АРХИВ */
   .page-title {
     font-size: clamp(60px, 12vw, 160px); font-weight: 800;
     text-transform: uppercase; margin-bottom: 40px;
     border-bottom: 3px solid var(--black); padding-bottom: 10px;
-    transition: border-color 0.5s ease; line-height: 0.9;
+    transition: border-color 0.5s ease;
+    line-height: 0.9;
   }
+  
   .folders-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
   .folder-card { cursor: pointer; display: flex; flex-direction: column; position: relative; }
   
@@ -175,15 +179,18 @@
     background-color: #222;
   }
   .folder-cover img { 
-    width: 100%; height: 100%; object-fit: cover; 
-    image-rendering: -webkit-optimize-contrast; transition: transform 0.4s ease; 
+    width: 100%; height: 100%; 
+    object-fit: cover; 
+    image-rendering: -webkit-optimize-contrast;
+    transition: transform 0.4s ease; 
   }
   .folder-card:hover .folder-cover img { transform: scale(1.05); }
   
   .folder-info {
     display: flex; justify-content: space-between; align-items: center;
     margin-top: -2px; background: var(--black); color: var(--bg);
-    padding: 15px 20px; transition: background-color 0.5s ease, color 0.5s ease;
+    padding: 15px 20px;
+    transition: background-color 0.5s ease, color 0.5s ease;
   }
   .folder-info h2 { font-size: clamp(18px, 2vw, 24px); font-weight: 700; text-transform: uppercase; }
   .folder-info .count { font-size: 14px; font-weight: 700; color: var(--red); }
@@ -203,28 +210,35 @@
   .back-btn:hover { background: var(--red); color: #fff; }
   
   .album-content { 
-    padding: 0 5vw 80px 5vw; display: grid; 
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; 
+    padding: 0 5vw 80px 5vw; 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+    gap: 20px; 
   }
   .photo-card { display: flex; flex-direction: column; cursor: pointer; }
   
   .photo-card img { 
-    width: 100%; aspect-ratio: 4/3; object-fit: cover; 
-    border: 2px solid var(--black); image-rendering: -webkit-optimize-contrast;
+    width: 100%; 
+    aspect-ratio: 4/3;
+    object-fit: cover; 
+    border: 2px solid var(--black); 
+    image-rendering: -webkit-optimize-contrast;
     transition: border-color 0.5s ease;
   }
   
   .photo-card .caption {
     margin-top: 10px; font-size: 14px; font-weight: 700;
     text-transform: uppercase; display: flex; justify-content: space-between;
-    color: var(--black); padding-bottom: 5px; transition: border-color 0.5s ease;
+    color: var(--black); padding-bottom: 5px;
+    transition: border-color 0.5s ease;
   }
   .photo-card .caption span:last-child { color: var(--red); }
 
   /* ПОДВАЛ */
   .footer { 
     padding: 40px 5vw; background: var(--footer-bg); 
-    border-top: 3px solid var(--black); transition: background-color 0.5s ease, border-color 0.5s ease;
+    border-top: 3px solid var(--black); 
+    transition: background-color 0.5s ease, border-color 0.5s ease;
   }
   .footer-links { display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 20px; }
   .footer-links a {
@@ -281,8 +295,7 @@
 </div>
 
 <nav class="main-menu">
-  <!-- Аватарка для белой темы (ImageBan) -->
-  <img src="https://i2.imageban.ru/2026.12.04/d394938d0c440415a8006f334a6c40ab.jpg" alt="Logo" class="menu-logo" id="menuIcon" onclick="toggleTheme()">
+  <img src="https://i.ibb.co/CKkf8vmR/avito-1793968212827-shot.jpg" alt="Logo" class="menu-logo" id="menuIcon" onclick="toggleTheme()">
   <button id="btn-home" class="active">01 Проект</button>
   <button id="btn-districts">02 Архив</button>
 </nav>
@@ -305,12 +318,11 @@
       <div class="art-red-rect-h"></div>
     </div>
 
-    <!-- Картина для черного фона (ImageBan) -->
-    <img src="https://i8.imageban.ru/2026.12.04/1567c9c910c2f538cc24b23c360694dc.png" alt="Malevich Portrait" class="dark-art-image">
+    <img src="https://i.ibb.co/Pv4DtSjC/Screenshot-20261129-214841.jpg" alt="Malevich Portrait" class="dark-art-image">
     
     <div class="hero-content">
-      <!-- Аватарка для белой темы (ImageBan) -->
-      <img src="https://i2.imageban.ru/2026.12.04/d394938d0c440415a8006f334a6c40ab.jpg" alt="Logo" class="hero-icon" id="heroIcon" onclick="toggleTheme()">
+      <img src="https://i.ibb.co/CKkf8vmR/avito-1793968212827-shot.jpg" alt="Logo" class="hero-icon" id="heroIcon" onclick="toggleTheme()">
+      <!-- УВЕЛИЧЕННЫЙ ТЕКСТ -->
       <h1>PHOTO<br>ARCHIVE<span>.</span></h1>
       <div class="text-block">
         Хотел бы сказать пару слов о себе. Я псевдофотограф из Санкт-Петербурга. Надеюсь, что мое "творчество" найдет своего зрителя. Возможно, что мое увлечение фотографией не больше, чем временный гиперфикс. Однако, на данный момент увлечение фотографией это единственное, что доставляет мне удовольствие. Всем спасибо.
@@ -321,6 +333,7 @@
 
 <div class="page" id="page-districts">
   <div class="districts-content">
+    <!-- УВЕЛИЧЕННЫЙ АРХИВ -->
     <h1 class="page-title">АРХИВ</h1>
     <div class="folders-grid" id="foldersContainer"></div>
   </div>
@@ -357,22 +370,19 @@ window.addEventListener('load', function() {
   }, 2000); 
 });
 
-// МАГИЯ ПЕРЕКЛЮЧЕНИЯ ТЕМЫ И ИКОНОК
 var isDark = false;
 function toggleTheme() {
   var iconMenu = document.getElementById('menuIcon');
   var iconHero = document.getElementById('heroIcon');
   
   if (isDark) {
-    // Включаем светлую (ImageBan аватарка)
     document.body.classList.remove('dark-theme');
-    iconMenu.src = "https://i2.imageban.ru/2026.12.04/d394938d0c440415a8006f334a6c40ab.jpg";
-    iconHero.src = "https://i2.imageban.ru/2026.12.04/d394938d0c440415a8006f334a6c40ab.jpg";
+    iconMenu.src = "https://i.ibb.co/CKkf8vmR/avito-1793968212827-shot.jpg";
+    iconHero.src = "https://i.ibb.co/CKkf8vmR/avito-1793968212827-shot.jpg";
   } else {
-    // Включаем темную (ImageBan картина)
     document.body.classList.add('dark-theme');
-    iconMenu.src = "https://i8.imageban.ru/2026.12.04/1567c9c910c2f538cc24b23c360694dc.png"; 
-    iconHero.src = "https://i8.imageban.ru/2026.12.04/1567c9c910c2f538cc24b23c360694dc.png";
+    iconMenu.src = "https://i.ibb.co/qFJ3SKWW/Screenshot-20261129-214756.jpg"; 
+    iconHero.src = "https://i.ibb.co/qFJ3SKWW/Screenshot-20261129-214756.jpg";
   }
   isDark = !isDark;
 }
@@ -438,6 +448,7 @@ var pageHome = document.getElementById('page-home');
 var pageDistricts = document.getElementById('page-districts');
 var pageAlbum = document.getElementById('page-album');
 
+// ИСПРАВЛЕННАЯ ЛОГИКА ПЕРЕКЛЮЧЕНИЯ
 function showPage(page) {
   pageHome.classList.remove('active');
   pageDistricts.classList.remove('active');
