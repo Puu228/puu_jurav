@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PUU — PHOTOARCHIVE</title>
+<!-- Логотип для вкладки (оставляем) -->
 <link rel="icon" type="image/jpeg" href="https://i.ibb.co/CKkf8vmR/avito-1793968212827-shot.jpg">
 
 <style>
@@ -43,7 +44,7 @@
     transition: background-color 0.5s ease, color 0.5s ease;
   }
 
-
+  /* АНИМАЦИЯ ЗАГРУЗКИ */
   .loader-screen {
     position: fixed; inset: 0; background: var(--bg);
     z-index: 9999; display: flex; align-items: center; justify-content: center;
@@ -65,7 +66,7 @@
   @keyframes growSquare { 0% { transform: scale(0) rotate(-3deg); } 100% { transform: scale(1) rotate(0deg); } }
   @keyframes fadeIn { to { opacity: 1; } }
 
-
+  /* МЕНЮ */
   .main-menu {
     position: fixed; top: 0; left: 0; width: 100%;
     padding: 15px 6vw; display: flex; align-items: center; gap: 30px;
@@ -87,18 +88,17 @@
   }
   .main-menu button:hover, .main-menu button.active { color: var(--black); }
   
-  /* ИСПРАВЛЕННАЯ ПОЛОСКА */
   .main-menu button::after {
     content: ''; position: absolute; bottom: -2px; left: 0;
     width: 0%; height: 2px; background: var(--red); transition: width 0.3s ease;
   }
   .main-menu button.active::after { width: 100%; }
 
-
+  /* СТРАНИЦЫ */
   .page { display: none; padding-top: 100px; }
   .page.active { display: block; }
 
-
+  /* ГЛАВНАЯ */
   .hero {
     min-height: calc(100vh - 100px); position: relative;
     overflow: hidden; display: flex; align-items: center; padding: 5vw;
@@ -115,12 +115,8 @@
   }
   .hero-icon:hover { transform: scale(1.1); }
 
-  /* УВЕЛИЧЕННЫЙ ШРИФТ PHOTO */
   .hero-content h1 {
-    font-size: clamp(60px, 9vw, 140px); fo
-
-
-nt-weight: 800;
+    font-size: clamp(50px, 7vw, 100px); font-weight: 800;
     line-height: 0.9; text-transform: uppercase; letter-spacing: -2px;
     transition: color 0.5s ease;
   }
@@ -133,7 +129,7 @@ nt-weight: 800;
     transition: color 0.5s ease, border-color 0.5s ease;
   }
 
-
+  /* КОМПОЗИЦИЯ МАЛЕВИЧА */
   .malevich-art {
     position: absolute; right: 5vw; top: 50%; transform: translateY(-50%);
     width: 45vw; height: 70vh; z-index: 1; pointer-events: none;
@@ -161,18 +157,14 @@ nt-weight: 800;
   body.dark-theme .malevich-art { display: none; }
   body.dark-theme .dark-art-image { display: block; }
 
-
+  /* АРХИВ */
   .districts-content { padding: 0 5vw 60px 5vw; }
-  
-
   .page-title {
     font-size: clamp(60px, 12vw, 160px); font-weight: 800;
     text-transform: uppercase; margin-bottom: 40px;
     border-bottom: 3px solid var(--black); padding-bottom: 10px;
-    transition: border-color 0.5s ease;
-    line-height: 0.9;
+    transition: border-color 0.5s ease; line-height: 0.9;
   }
-  
   .folders-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
   .folder-card { cursor: pointer; display: flex; flex-direction: column; position: relative; }
   
@@ -182,28 +174,22 @@ nt-weight: 800;
     background-color: #222;
   }
   .folder-cover img { 
-    width: 100%; height: 100%; 
-    object-fit: cover; 
-    image-rendering: -webkit-optimize-contrast;
-    transition: transform 0.4s ease; 
+    width: 100%; height: 100%; object-fit: cover; 
+    image-rendering: -webkit-optimize-contrast; transition: transform 0.4s ease; 
   }
   .folder-card:hover .folder-cover img { transform: scale(1.05); }
   
   .folder-info {
     display: flex; justify-content: space-between; align-items: center;
     margin-top: -2px; background: var(--black); color: var(--bg);
-    padding: 15px 20px;
-    transition: background-color 0.5s ease, color 0.5s ease;
+    padding: 15px 20px; transition: background-color 0.5s ease, color 0.5s ease;
   }
   .folder-info h2 { font-size: clamp(18px, 2vw, 24px); font-weight: 700; text-transform: uppercase; }
   .folder-info .count { font-size: 14px; font-weight: 700; color: var(--red); }
 
-
+  /* ВНУТРИ ПАПКИ */
   .album-header {
-    padding: 0 5v
-
-
-w 30px 5vw; display: flex; justify-content: space-between;
+    padding: 0 5vw 30px 5vw; display: flex; justify-content: space-between;
     align-items: flex-end; margin-bottom: 40px; border-bottom: 3px solid var(--black);
     transition: border-color 0.5s ease;
   }
@@ -216,35 +202,28 @@ w 30px 5vw; display: flex; justify-content: space-between;
   .back-btn:hover { background: var(--red); color: #fff; }
   
   .album-content { 
-    padding: 0 5vw 80px 5vw; 
-    display: grid; 
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
-    gap: 20px; 
+    padding: 0 5vw 80px 5vw; display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; 
   }
   .photo-card { display: flex; flex-direction: column; cursor: pointer; }
   
   .photo-card img { 
-    width: 100%; 
-    aspect-ratio: 4/3;
-    object-fit: cover; 
-    border: 2px solid var(--black); 
-    image-rendering: -webkit-optimize-contrast;
+    width: 100%; aspect-ratio: 4/3; object-fit: cover; 
+    border: 2px solid var(--black); image-rendering: -webkit-optimize-contrast;
     transition: border-color 0.5s ease;
   }
   
   .photo-card .caption {
     margin-top: 10px; font-size: 14px; font-weight: 700;
     text-transform: uppercase; display: flex; justify-content: space-between;
-    color: var(--black); padding-bottom: 5px;
-    transition: border-color 0.5s ease;
+    color: var(--black); padding-bottom: 5px; transition: border-color 0.5s ease;
   }
   .photo-card .caption span:last-child { color: var(--red); }
 
-
+  /* ПОДВАЛ */
   .footer { 
     padding: 40px 5vw; background: var(--footer-bg); 
-    border-top: 3px solid var(--black); 
-    transition: background-color 0.5s ease, border-color 0.5s ease;
+    border-top: 3px solid var(--black); transition: background-color 0.5s ease, border-color 0.5s ease;
   }
   .footer-links { display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 20px; }
   .footer-links a {
@@ -256,7 +235,7 @@ w 30px 5vw; display: flex; justify-content: space-between;
   .footer-links a:last-child { text-align: right; }
   .footer-links a:hover { color: var(--red); }
 
-
+  /* ЛАЙТБОКС */
   .lightbox {
     display: none; position: fixed; inset: 0; z-index: 2000;
     background: var(--bg); align-items: center; justify-content: center; padding: 40px;
@@ -281,7 +260,7 @@ w 30px 5vw; display: flex; justify-content: space-between;
   .lightbox .prev { left: 20px; }
   .lightbox .next { right: 20px; }
 
-  max-width: 900px {
+  @media (max-width: 900px) {
     .hero { flex-direction: column; justify-content: flex-start; padding-top: 5vh;}
     .hero-content { width: 100%; margin-bottom: 30px; }
     .malevich-art { position: relative; right: 0; top: 0; transform: none; width: 100%; height: 50vh; margin: 0 auto; }
@@ -294,8 +273,6 @@ w 30px 5vw; display: flex; justify-content: space-between;
   }
 </style>
 </head>
-
-
 <body>
 
 <div class="loader-screen" id="loader">
@@ -330,9 +307,8 @@ w 30px 5vw; display: flex; justify-content: space-between;
     
     <div class="hero-content">
       <img src="https://i.ibb.co/CKkf8vmR/avito-1793968212827-shot.jpg" alt="Logo" class="hero-icon" id="heroIcon" onclick="toggleTheme()">
-  
-      <h1>PHOTO
-ARCHIVE<span>.</span></h1>
+      <!-- УВЕЛИЧЕННЫЙ ТЕКСТ -->
+      <h1>PHOTO<br>ARCHIVE<span>.</span></h1>
       <div class="text-block">
         Хотел бы сказать пару слов о себе. Я псевдофотограф из Санкт-Петербурга. Надеюсь, что мое "творчество" найдет своего зрителя. Возможно, что мое увлечение фотографией не больше, чем временный гиперфикс. Однако, на данный момент увлечение фотографией это единственное, что доставляет мне удовольствие. Всем спасибо.
       </div>
@@ -342,7 +318,7 @@ ARCHIVE<span>.</span></h1>
 
 <div class="page" id="page-districts">
   <div class="districts-content">
-    
+    <!-- УВЕЛИЧЕННЫЙ АРХИВ -->
     <h1 class="page-title">АРХИВ</h1>
     <div class="folders-grid" id="foldersContainer"></div>
   </div>
@@ -457,7 +433,7 @@ var pageHome = document.getElementById('page-home');
 var pageDistricts = document.getElementById('page-districts');
 var pageAlbum = document.getElementById('page-album');
 
-
+// ИСПРАВЛЕННАЯ ЛОГИКА ПЕРЕКЛЮЧЕНИЯ
 function showPage(page) {
   pageHome.classList.remove('active');
   pageDistricts.classList.remove('active');
@@ -470,10 +446,7 @@ btnHome.addEventListener('click', function() {
   showPage(pageHome);
   btnHome.classList.add('active');
   btnDistricts.classList.remove('active');
-}
-
-
-);
+});
 
 btnDistricts.addEventListener('click', function() {
   showPage(pageDistricts);
@@ -596,4 +569,4 @@ document.addEventListener('keydown', function(e){
 });
 </script>
 </body>
-</html>
+</html> 
