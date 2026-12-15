@@ -181,6 +181,17 @@
     position: fixed; inset: 0; z-index: 3000; pointer-events: none;
     visibility: hidden; opacity: 0; background: transparent;
   }
+  .puu-transition .puu-rect-h,
+  .puu-transition .puu-rect-v,
+  .puu-transition .puu-red-square,
+  .puu-transition .puu-diagonal,
+  .puu-transition .puu-cross {
+    position:absolute; left:50%; top:50%; display:block; opacity:0;
+  }
+  .puu-transition .puu-rect-h { width:40px; height:18px; background:var(--black); transform:translate(-50%,-50%); }
+  .puu-transition .puu-rect-v { width:18px; height:56px; background:var(--black); transform:translate(-50%,-50%); }
+  .puu-transition .puu-red-square { width:26px; height:26px; background:var(--red); transform:translate(-50%,-50%) scale(.2); }
+  .puu-transition .puu-diagonal { width:70px; height:12px; background:var(--bg); transform:translate(-50%,-50%) rotate(-18deg); }
   .puu-transition::before,
   .puu-transition::after {
     content: ""; position: absolute; left:50%; top:50%;
@@ -191,6 +202,8 @@
     width:34px; height:34px; border-radius:50%; background:var(--red);
   }
   .puu-transition.is-active { visibility: visible; opacity: 1; }
+  .puu-transition.is-active[class*="mode-"]::before,
+  .puu-transition.is-active[class*="mode-"]::after { animation:none!important; opacity:0!important; }
   .puu-transition.is-active::before { animation: puuTransitionSquare 350ms cubic-bezier(.65,.05,.35,1) both; }
   .puu-transition.is-active::after { animation: puuTransitionCircle 350ms cubic-bezier(.65,.05,.35,1) 140ms both; }
   @keyframes puuTransitionSquare {
@@ -252,6 +265,109 @@
     42% { transform: translateX(-2%) translateY(18%); }
     58% { transform: translateX(2%) translateY(18%); }
     100% { transform: translateX(102%) translateY(18%); }
+  }
+  .puu-transition.mode-archive .puu-rect-h {
+    animation:puuArchiveRect 620ms cubic-bezier(.65,.05,.35,1) both;
+  }
+  .puu-transition.mode-archive .puu-red-square {
+    animation:puuArchiveRed 620ms cubic-bezier(.65,.05,.35,1) 60ms both;
+  }
+  .puu-transition.mode-archive .puu-rect-v {
+    animation:puuArchiveVertical 620ms cubic-bezier(.65,.05,.35,1) 90ms both;
+  }
+  .puu-transition.mode-home .puu-rect-h {
+    animation:puuHomeRect 620ms cubic-bezier(.65,.05,.35,1) both;
+  }
+  .puu-transition.mode-home .puu-red-square {
+    animation:puuHomeRed 620ms cubic-bezier(.65,.05,.35,1) 40ms both;
+  }
+  .puu-transition.mode-folder .puu-square {
+    animation:puuFolderSquare 440ms cubic-bezier(.65,.05,.35,1) both;
+  }
+  .puu-transition.mode-folder .puu-red-square,
+  .puu-transition.mode-back .puu-red-square {
+    animation:puuFolderRed 440ms cubic-bezier(.65,.05,.35,1) 80ms both;
+  }
+  .puu-transition.mode-back .puu-square {
+    animation:puuBackSquare 440ms cubic-bezier(.65,.05,.35,1) both;
+  }
+  .puu-transition.mode-grid .puu-rect-h,
+  .puu-transition.mode-favorites .puu-rect-h,
+  .puu-transition.mode-random .puu-square,
+  .puu-transition.mode-slideshow .puu-diagonal,
+  .puu-transition.mode-map .puu-cross {
+    opacity:1;
+  }
+  .puu-transition.mode-grid .puu-rect-h { animation:puuGridMask 460ms cubic-bezier(.65,.05,.35,1) both; }
+  .puu-transition.mode-favorites .puu-rect-h { animation:puuFavoritesMask 460ms cubic-bezier(.65,.05,.35,1) both; }
+  .puu-transition.mode-random .puu-square { animation:puuRandomMask 380ms cubic-bezier(.65,.05,.35,1) both; }
+  .puu-transition.mode-slideshow .puu-diagonal { animation:puuSlideshowMask 480ms cubic-bezier(.65,.05,.35,1) both; }
+  .puu-transition.mode-map .puu-cross { animation:puuMapCross 520ms cubic-bezier(.65,.05,.35,1) both; }
+  @keyframes puuArchiveRect {
+    0% { opacity:0; left:-5%; width:28px; transform:translateY(-50%) scaleX(.5); }
+    22% { opacity:1; left:-5%; width:28px; }
+    58% { opacity:1; left:50%; width:min(62vw,720px); height:22px; transform:translate(-50%,-50%) scaleX(1); }
+    100% { opacity:.1; left:105%; width:min(62vw,720px); height:22px; transform:translate(-50%,-50%) scaleX(.15); }
+  }
+  @keyframes puuArchiveRed {
+    0% { opacity:0; left:105%; top:38%; transform:translate(-50%,-50%) scale(.2); }
+    35%,70% { opacity:1; left:76%; top:38%; transform:translate(-50%,-50%) scale(1); }
+    100% { opacity:0; left:105%; top:38%; transform:translate(-50%,-50%) scale(.35); }
+  }
+  @keyframes puuArchiveVertical {
+    0% { opacity:0; left:18%; top:110%; }
+    40%,75% { opacity:1; left:18%; top:50%; height:72%; }
+    100% { opacity:0; left:18%; top:-10%; height:72%; }
+  }
+  @keyframes puuHomeRect {
+    0% { opacity:0; left:105%; width:min(62vw,720px); height:22px; transform:translate(-50%,-50%) scaleX(.15); }
+    45%,70% { opacity:1; left:50%; width:min(62vw,720px); height:22px; transform:translate(-50%,-50%) scaleX(1); }
+    100% { opacity:0; left:-5%; width:28px; height:18px; transform:translate(-50%,-50%) scaleX(.5); }
+  }
+  @keyframes puuHomeRed {
+    0% { opacity:0; left:-5%; top:38%; transform:translate(-50%,-50%) scale(.35); }
+    40%,70% { opacity:1; left:28%; top:38%; transform:translate(-50%,-50%) scale(1); }
+    100% { opacity:0; left:-5%; top:38%; transform:translate(-50%,-50%) scale(.2); }
+  }
+  @keyframes puuFolderSquare {
+    0% { opacity:0; left:var(--puu-x,50%); top:var(--puu-y,50%); transform:translate(-50%,-50%) scale(.18); }
+    42%,68% { opacity:1; transform:translate(-50%,-50%) scale(1); }
+    100% { opacity:0; transform:translate(-50%,-50%) scale(3); }
+  }
+  @keyframes puuFolderRed {
+    0% { opacity:0; left:var(--puu-x,50%); top:var(--puu-y,50%); transform:translate(-50%,-50%) scale(.2); }
+    55%,78% { opacity:.9; transform:translate(-50%,-50%) scale(1); }
+    100% { opacity:0; transform:translate(-50%,-50%) scale(1.8); }
+  }
+  @keyframes puuBackSquare {
+    0% { opacity:1; transform:translate(-50%,-50%) scale(2); }
+    55% { opacity:1; transform:translate(-50%,-50%) scale(.7); }
+    100% { opacity:0; transform:translate(-50%,-50%) scale(.2); }
+  }
+  @keyframes puuGridMask {
+    0% { opacity:0; left:-10%; width:18px; height:80%; transform:translateY(-50%) scaleY(.2); }
+    45%,70% { opacity:.85; left:50%; width:86vw; height:8px; transform:translate(-50%,-50%) scaleY(1); }
+    100% { opacity:0; left:110%; width:18px; height:80%; transform:translateY(-50%) scaleY(.2); }
+  }
+  @keyframes puuFavoritesMask {
+    0% { opacity:.0; left:50%; width:18px; height:18px; transform:translate(-50%,-50%) scale(.2); }
+    45% { opacity:.9; width:min(420px,70vw); height:18px; transform:translate(-50%,-50%) scale(1); }
+    100% { opacity:0; left:110%; width:min(420px,70vw); height:18px; transform:translate(-50%,-50%) scale(.2); }
+  }
+  @keyframes puuRandomMask {
+    0% { opacity:0; transform:translate(-50%,-50%) scale(.2); }
+    45%,65% { opacity:1; transform:translate(-50%,-50%) scale(1.4); }
+    100% { opacity:0; transform:translate(-50%,-50%) scale(.2); }
+  }
+  @keyframes puuSlideshowMask {
+    0% { opacity:0; left:-20%; width:100vw; transform:translateY(-50%) rotate(-18deg) scaleX(.1); }
+    45%,65% { opacity:.9; left:50%; width:100vw; transform:translate(-50%,-50%) rotate(-18deg) scaleX(.7); }
+    100% { opacity:0; left:120%; width:100vw; transform:translateY(-50%) rotate(-18deg) scaleX(.1); }
+  }
+  @keyframes puuMapCross {
+    0% { opacity:0; transform:translate(-50%,-50%) scale(.2); }
+    45%,70% { opacity:1; transform:translate(-50%,-50%) scale(1); }
+    100% { opacity:0; transform:translate(-50%,-50%) scale(.15); }
   }
   
   .malevich-square {
@@ -354,6 +470,25 @@
   @keyframes puuLanguageFade {
     0% { opacity:.72; }
     100% { opacity:1; }
+  }
+  .puu-grid-reveal .photo-card,
+  .puu-favorites-reveal .photo-card {
+    animation:puuCardReveal 420ms cubic-bezier(.65,.05,.35,1) both;
+  }
+  .puu-grid-reveal .photo-card:nth-child(4n+2),
+  .puu-favorites-reveal .photo-card:nth-child(4n+2) { animation-delay:50ms; }
+  .puu-grid-reveal .photo-card:nth-child(4n+3),
+  .puu-favorites-reveal .photo-card:nth-child(4n+3) { animation-delay:100ms; }
+  .puu-grid-reveal .photo-card:nth-child(4n),
+  .puu-favorites-reveal .photo-card:nth-child(4n) { animation-delay:150ms; }
+  .map-schematic.puu-map-reveal .map-point {
+    animation:puuMapPoint 280ms cubic-bezier(.65,.05,.35,1) both;
+  }
+  .map-schematic.puu-map-reveal .map-point:nth-of-type(2n) { animation-delay:80ms; }
+  .map-schematic.puu-map-reveal .map-point:nth-of-type(3n) { animation-delay:160ms; }
+  @keyframes puuMapPoint {
+    0% { opacity:0; transform:scale(.2); }
+    60%,100% { opacity:1; transform:scale(1); }
   }
 
   /* ГЛАВНАЯ */
@@ -575,6 +710,13 @@
   }
   .lightbox.is-closing {
     animation: puuLightboxClose 360ms cubic-bezier(.65,.05,.35,1) both;
+  }
+  .lightbox.puu-slideshow-mask img {
+    animation:puuSlideshowPhoto 480ms cubic-bezier(.65,.05,.35,1) both;
+  }
+  @keyframes puuSlideshowPhoto {
+    0% { opacity:.12; clip-path:inset(0 100% 0 0); transform:translateX(8px); }
+    100% { opacity:1; clip-path:inset(0 0 0 0); transform:translateX(0); }
   }
   @keyframes puuLightboxOpen {
     0% { opacity: 0; }
@@ -922,12 +1064,14 @@ body.dark-theme .dark-art-image { display:block; }
     <strong id="visitCount">—</strong>
     <small id="visitToday">SETUP</small>
   </div>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme"></button>
   <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">EN</button>
 </div>
 
 </nav>
 <div class="puu-transition" id="puuTransition" aria-hidden="true">
-  <i class="puu-square"></i><i class="puu-cross"></i><i class="puu-circle"></i>
+  <i class="puu-rect-h"></i><i class="puu-rect-v"></i><i class="puu-red-square"></i>
+  <i class="puu-square"></i><i class="puu-cross"></i><i class="puu-circle"></i><i class="puu-diagonal"></i>
 </div>
 
 <div class="page active" id="page-home">
@@ -1097,7 +1241,6 @@ function toggleAvatar() {
     icon.dataset.fallbackApplied = '';
     icon.classList.remove('image-unavailable');
   });
-  toggleTheme();
 }
 
 
@@ -1301,7 +1444,7 @@ var pageAlbum = document.getElementById('page-album');
 
 // ИСПРАВЛЕННАЯ ЛОГИКА ПЕРЕКЛЮЧЕНИЯ
 var puuTransitionLocked = false;
-function runPuuTransition(callback) {
+function runPuuTransition(callback, mode, sourceElement) {
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     callback();
     return;
@@ -1309,17 +1452,29 @@ function runPuuTransition(callback) {
   var overlay = document.getElementById('puuTransition');
   if(!overlay || puuTransitionLocked) return;
   puuTransitionLocked = true;
+  var modes=['archive','home','folder','back','grid','favorites','slideshow','random','map'];
+  modes.forEach(function(name){ overlay.classList.remove('mode-'+name); });
+  overlay.classList.add('mode-'+(mode || 'archive'));
+  if(sourceElement && sourceElement.getBoundingClientRect){
+    var rect=sourceElement.getBoundingClientRect();
+    overlay.style.setProperty('--puu-x',(rect.left+rect.width/2)+'px');
+    overlay.style.setProperty('--puu-y',(rect.top+rect.height/2)+'px');
+  } else {
+    overlay.style.setProperty('--puu-x','50%');
+    overlay.style.setProperty('--puu-y','50%');
+  }
   overlay.classList.remove('is-active');
   void overlay.offsetWidth;
   overlay.classList.add('is-active');
-  setTimeout(callback, 140);
+  setTimeout(callback, mode==='archive'||mode==='home'?180:140);
   setTimeout(function(){
     overlay.classList.remove('is-active');
+    overlay.classList.remove('mode-'+(mode || 'archive'));
     puuTransitionLocked = false;
-  }, 360);
+  }, window.innerWidth<=700 ? 420 : 620);
 }
 
-function showPage(page, withTransition) {
+function showPage(page, withTransition, mode) {
   if(page.classList.contains('active') && withTransition) return;
   function switchPage() {
     pageHome.classList.remove('active');
@@ -1334,18 +1489,18 @@ function showPage(page, withTransition) {
     setTimeout(function(){ page.classList.remove('puu-enter'); }, 420);
     window.scrollTo(0,0);
   }
-  if(withTransition) runPuuTransition(switchPage);
+  if(withTransition) runPuuTransition(switchPage, mode || (page===pageHome?'home':'archive'));
   else switchPage();
 }
 
 btnHome.addEventListener('click', function() {
-  showPage(pageHome, true);
+  showPage(pageHome, true, 'home');
   btnHome.classList.add('active');
   btnDistricts.classList.remove('active');
 });
 
 btnDistricts.addEventListener('click', function() {
-  showPage(pageDistricts, true);
+  showPage(pageDistricts, true, 'archive');
   btnHome.classList.remove('active');
   btnDistricts.classList.add('active');
 });
@@ -1358,7 +1513,7 @@ districts.forEach(function(d, index){
 
   var card = document.createElement('div');
   card.className = 'folder-card';
-  card.onclick = function(){ puuMicro(card); openAlbum(index); };
+  card.onclick = function(event){ puuMicro(card); openAlbum(index, event.currentTarget); };
 
   card.innerHTML = `
     <div class="folder-cover">
@@ -1376,7 +1531,7 @@ var albumTitle = document.getElementById('albumTitle');
 var albumPhotosContainer = document.getElementById('albumPhotos');
 var currentAlbumPhotos = [];
 
-function openAlbum(index) {
+function openAlbum(index, sourceElement, transition) {
   var district = districts[index];
   albumTitle.textContent = district.name;
   albumPhotosContainer.innerHTML = '';
@@ -1405,11 +1560,12 @@ function openAlbum(index) {
     albumPhotosContainer.appendChild(item);
   });
 
-  showPage(pageAlbum, true);
+  if(transition === false) showPage(pageAlbum, false);
+  else runPuuTransition(function(){ showPage(pageAlbum, false); }, 'folder', sourceElement || null);
 }
 
 function closeAlbum() {
-  showPage(pageDistricts, true);
+  showPage(pageDistricts, true, 'back');
   btnHome.classList.remove('active');
   btnDistricts.classList.add('active');
 }
@@ -1535,6 +1691,12 @@ function nextPhoto(){
   currentIndex = (currentIndex + 1) % currentPhotos.length;
   showLightboxPhoto(currentPhotos[currentIndex]);
   updateLightboxFavorite();
+  if(document.body.classList.contains('slideshow-active')){
+    lb.classList.remove('puu-slideshow-mask');
+    void lb.offsetWidth;
+    lb.classList.add('puu-slideshow-mask');
+    setTimeout(()=>lb.classList.remove('puu-slideshow-mask'),500);
+  }
 }
 
 document.getElementById('lbClose').onclick = closeLb;
@@ -1612,7 +1774,7 @@ function renderFolders(){
   if(!foldersContainer) return;
   foldersContainer.innerHTML='';
   districts.forEach(function(d,index){
-    const card=document.createElement('div'); card.className='folder-card'; card.onclick=()=>{ puuMicro(card); openAlbum(index); };
+    const card=document.createElement('div'); card.className='folder-card'; card.onclick=(event)=>{ puuMicro(card); openAlbum(index,event.currentTarget); };
     const cover=document.createElement('div'); cover.className='folder-cover';
     const image=document.createElement('img'); applyPhoto(image, d.photos[0].id, 'cover'); image.alt=districtLabel(d.name); image.loading='lazy'; protectImage(image); cover.appendChild(image);
     const info=document.createElement('div'); info.className='folder-info';
@@ -1756,12 +1918,27 @@ function initVisitCounter(){
   if(widget) widget.title = 'Live visits via GoatCounter';
 }
 initVisitCounter();
+var themeToggle=document.getElementById('themeToggle');
+if(themeToggle) themeToggle.addEventListener('click', function(){
+  puuMicro(this);
+  toggleTheme();
+});
 document.getElementById('langToggle').addEventListener('click',()=>setLanguage(lang==='ru'?'en':'ru'));
-document.getElementById('randomFrame').addEventListener('click',function(){ puuMicro(this); openRandomFrame(); });
+document.getElementById('randomFrame').addEventListener('click',function(){
+  puuMicro(this);
+  runPuuTransition(openRandomFrame,'random',this);
+});
 document.getElementById('contactToggle').addEventListener('click',()=>{
-  const active=albumPhotosContainer.classList.toggle('contact-sheet');
-  document.getElementById('contactToggle').classList.toggle('active',active);
-  if(!pageAlbum.classList.contains('active')) openAlbum(0), albumPhotosContainer.classList.add('contact-sheet');
+  puuMicro(document.getElementById('contactToggle'));
+  runPuuTransition(()=>{
+    const active=albumPhotosContainer.classList.toggle('contact-sheet');
+    document.getElementById('contactToggle').classList.toggle('active',active);
+    albumPhotosContainer.classList.remove('puu-grid-reveal');
+    void albumPhotosContainer.offsetWidth;
+    albumPhotosContainer.classList.add('puu-grid-reveal');
+    setTimeout(()=>albumPhotosContainer.classList.remove('puu-grid-reveal'),700);
+    if(!pageAlbum.classList.contains('active')) openAlbum(0,null,false);
+  },'grid',document.getElementById('contactToggle'));
 });
 document.getElementById('favoritesToggle').addEventListener('click',()=>{
   puuMicro(document.getElementById('favoritesToggle'));
@@ -1772,10 +1949,34 @@ document.getElementById('favoritesToggle').addEventListener('click',()=>{
   currentAlbumPhotos=records.map(p=>({src:p.src,caption:captionLabel(p.caption)+' / '+districtLabel(p.district),id:p.id}));
   records.forEach((p,i)=>appendPhotoCard(p,i));
   albumPhotosContainer.classList.add('favorites-view');
-  showPage(pageAlbum, true); btnHome.classList.remove('active'); btnDistricts.classList.add('active');
+  runPuuTransition(function(){
+    showPage(pageAlbum, false);
+    albumPhotosContainer.classList.remove('puu-favorites-reveal');
+    void albumPhotosContainer.offsetWidth;
+    albumPhotosContainer.classList.add('puu-favorites-reveal');
+    setTimeout(()=>albumPhotosContainer.classList.remove('puu-favorites-reveal'),700);
+  }, 'favorites'); btnHome.classList.remove('active'); btnDistricts.classList.add('active');
 });
-document.getElementById('slideshowStart').addEventListener('click',()=>startSlideshow(allPhotoRecords));
-document.getElementById('mapJump').addEventListener('click',()=>document.getElementById('mapSection').scrollIntoView({behavior:'smooth'}));
+document.getElementById('slideshowStart').addEventListener('click',(event)=>{
+  puuMicro(event.currentTarget);
+  runPuuTransition(()=>startSlideshow(allPhotoRecords),'slideshow',event.currentTarget);
+});
+document.getElementById('mapJump').addEventListener('click',(event)=>{
+  puuMicro(event.currentTarget);
+  runPuuTransition(()=>{
+    document.getElementById('mapSection').scrollIntoView({behavior:'smooth'});
+    setTimeout(()=>{
+      const map=document.getElementById('districtMap');
+      if(map) map.classList.add('puu-map-reveal');
+      const schematic=document.querySelector('.map-schematic');
+      if(schematic) schematic.classList.add('puu-map-reveal');
+      setTimeout(()=>{
+        if(map) map.classList.remove('puu-map-reveal');
+        if(schematic) schematic.classList.remove('puu-map-reveal');
+      },700);
+    },80);
+  },'map',event.currentTarget);
+});
 function appendPhotoCard(p, index){
   const item=document.createElement('div'); item.className='photo-card';
   const image=document.createElement('img'); applyPhoto(image, p.id, 'card'); image.alt=captionLabel(p.caption); image.loading='lazy'; protectImage(image);
@@ -1787,14 +1988,14 @@ function appendPhotoCard(p, index){
   item.append(image,fav,cap); albumPhotosContainer.appendChild(item);
 }
 const originalOpenAlbum = openAlbum;
-openAlbum = function(index){
+openAlbum = function(index, sourceElement, transition){
   const district=districts[index];
   albumTitle.textContent=districtLabel(district.name);
   albumPhotosContainer.innerHTML='';
   albumPhotosContainer.classList.remove('favorites-view','contact-sheet');
   currentAlbumPhotos=district.photos.map(p=>({src:photoSrc(p.id),caption:p.caption,id:p.id}));
   district.photos.forEach((p,i)=>appendPhotoCard({...p,src:photoSrc(p.id)},i));
-  showPage(pageAlbum, true);
+  runPuuTransition(function(){ showPage(pageAlbum, false); }, 'folder', sourceElement || null);
 };
 renderLatest(); renderMapList(); renderStats();
 
