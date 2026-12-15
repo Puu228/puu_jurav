@@ -81,18 +81,18 @@
     width: 32vw; right: auto; background: var(--red);
   }
   .puu-transition.is-active { visibility: visible; opacity: 1; }
-  .puu-transition.is-active::before { animation: puuWipe 500ms cubic-bezier(.76,0,.24,1); }
-  .puu-transition.is-active::after { animation: puuWipeRed 500ms cubic-bezier(.76,0,.24,1); }
+  .puu-transition.is-active::before { animation: puuWipe 600ms cubic-bezier(.65,.05,.35,1); }
+  .puu-transition.is-active::after { animation: puuWipeRed 600ms cubic-bezier(.65,.05,.35,1); }
   @keyframes puuWipe {
     0% { transform: translateX(-102%); }
-    48% { transform: translateX(0); }
-    52% { transform: translateX(0); }
+    42% { transform: translateX(-2%); }
+    58% { transform: translateX(2%); }
     100% { transform: translateX(102%); }
   }
   @keyframes puuWipeRed {
     0% { transform: translateX(-102%) translateY(18%); }
-    48% { transform: translateX(0) translateY(18%); }
-    52% { transform: translateX(0) translateY(18%); }
+    42% { transform: translateX(-2%) translateY(18%); }
+    58% { transform: translateX(2%) translateY(18%); }
     100% { transform: translateX(102%) translateY(18%); }
   }
   
@@ -219,31 +219,47 @@
   .art-red-diamond { position: absolute; bottom: 6%; right: 36%; width: 6vw; height: 2vw; background: var(--red); transform: rotate(30deg); }
   .art-ochre-dot { position: absolute; bottom: 3%; right: 29%; width: 1.5vw; height: 1.5vw; background: var(--ochre); border-radius: 50%; }
   .art-red-rect-h { position: absolute; bottom: 15%; right: 0%; width: 12vw; height: 2.5vw; background: var(--red); }
-  .art-circle { animation: puuFloatCircle 18s ease-in-out infinite alternate; }
-  .art-cross-h { animation: puuCrossBreath 22s ease-in-out infinite alternate; transform-origin: left center; }
-  .art-cross-v { animation: puuCrossTurn 24s ease-in-out infinite alternate; transform-origin: center 35%; }
-  .art-circle-green { animation: puuFloatDot 16s ease-in-out infinite alternate; }
-  .art-ochre-dot { animation: puuFloatDot 13s ease-in-out infinite alternate-reverse; }
-  .art-red-rect-h { animation: puuRectDrift 20s ease-in-out infinite alternate; }
+  .art-circle,
+  .art-cross-h,
+  .art-cross-v,
+  .art-circle-green,
+  .art-ochre-dot,
+  .art-red-rect-h { will-change: transform; }
+  .art-circle { animation: puuFloatCircle 32s cubic-bezier(.45,0,.55,1) infinite; }
+  .art-cross-h { animation: puuCrossBreath 36s cubic-bezier(.45,0,.55,1) infinite; transform-origin: left center; }
+  .art-cross-v { animation: puuCrossTurn 38s cubic-bezier(.45,0,.55,1) infinite; transform-origin: center 35%; }
+  .art-circle-green { animation: puuFloatDot 30s cubic-bezier(.45,0,.55,1) infinite; }
+  .art-ochre-dot { animation: puuFloatDot 28s cubic-bezier(.45,0,.55,1) infinite reverse; }
+  .art-red-rect-h { animation: puuRectDrift 34s cubic-bezier(.45,0,.55,1) infinite; }
   @keyframes puuFloatCircle {
     0%,100% { transform: translate(0,0) scale(1); }
-    50% { transform: translate(.35vw,-.45vh) scale(1.008); }
+    25% { transform: translate(.10vw,-.12vh) scale(1.002); }
+    50% { transform: translate(.16vw,-.18vh) scale(1.004); }
+    75% { transform: translate(.06vw,-.08vh) scale(1.002); }
   }
   @keyframes puuCrossBreath {
     0%,100% { transform: scaleX(1); }
-    50% { transform: scaleX(.985) translateY(.2vh); }
+    25% { transform: scaleX(.998) translateY(.04vh); }
+    50% { transform: scaleX(.994) translateY(.08vh); }
+    75% { transform: scaleX(.998) translateY(.04vh); }
   }
   @keyframes puuCrossTurn {
     0%,100% { transform: rotate(0deg); }
-    50% { transform: rotate(.32deg) scaleY(.996); }
+    25% { transform: rotate(.08deg) scaleY(.999); }
+    50% { transform: rotate(.14deg) scaleY(.998); }
+    75% { transform: rotate(.06deg) scaleY(.999); }
   }
   @keyframes puuFloatDot {
     0%,100% { transform: translate(0,0) scale(1); }
-    50% { transform: translate(.18vw,-.35vh) scale(1.035); }
+    25% { transform: translate(.05vw,-.08vh) scale(1.008); }
+    50% { transform: translate(.08vw,-.14vh) scale(1.012); }
+    75% { transform: translate(.04vw,-.06vh) scale(1.006); }
   }
   @keyframes puuRectDrift {
     0%,100% { transform: translate(0,0); }
-    50% { transform: translate(-.25vw,.25vh); }
+    25% { transform: translate(-.06vw,.05vh); }
+    50% { transform: translate(-.10vw,.08vh); }
+    75% { transform: translate(-.04vw,.04vh); }
   }
 
   .dark-art-image {
@@ -1036,8 +1052,8 @@ function runPuuTransition(callback) {
   overlay.classList.remove('is-active');
   void overlay.offsetWidth;
   overlay.classList.add('is-active');
-  setTimeout(callback, 220);
-  setTimeout(function(){ overlay.classList.remove('is-active'); }, 520);
+  setTimeout(callback, 260);
+  setTimeout(function(){ overlay.classList.remove('is-active'); }, 620);
 }
 
 function showPage(page, withTransition) {
