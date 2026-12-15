@@ -67,9 +67,111 @@
     transition: opacity 520ms cubic-bezier(.65,.05,.35,1), visibility 520ms;
   }
   .loader-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-  .zero-form { width:220px; height:220px; display:grid; place-items:center; }
-  .zero-form svg { width:220px; height:220px; overflow:visible; }
-  #zeroFormShape { fill:var(--black); transform-origin:110px 110px; }
+  .zero-form {
+    position:relative; width:min(320px,82vw); height:min(260px,70vh);
+    display:grid; place-items:center;
+  }
+  .loader-form-square,
+  .loader-form-rect,
+  .loader-form-vertical,
+  .loader-form-red,
+  .loader-form-ochre {
+    position:absolute; left:50%; top:50%; opacity:0;
+    will-change:transform,opacity,width,height;
+    transition:transform 320ms cubic-bezier(.65,.05,.35,1),
+               opacity 220ms cubic-bezier(.65,.05,.35,1),
+               width 320ms cubic-bezier(.65,.05,.35,1),
+               height 320ms cubic-bezier(.65,.05,.35,1);
+  }
+  .loader-form-square {
+    width:54px; height:54px; background:var(--black);
+    transform:translate(-50%,-50%) scale(0);
+  }
+  .loader-form-rect {
+    width:54px; height:54px; background:var(--black);
+    transform:translate(-50%,-50%) scale(1);
+  }
+  .loader-form-red {
+    width:30px; height:30px; background:var(--red);
+    transform:translate(20px,-15px) scale(0);
+  }
+  .loader-form-vertical {
+    width:44px; height:44px; background:var(--black);
+    transform:translate(-50%, -50%) translateY(-90px) scaleY(.25);
+  }
+  .loader-form-ochre {
+    width:22px; height:22px; background:var(--ochre);
+    transform:translate(-50%,-50%) translate(84px,56px) scale(0);
+  }
+  .loader-screen.stage-1 .loader-form-square {
+    opacity:1; animation:puuLoaderSquare 150ms cubic-bezier(.65,.05,.35,1) both;
+  }
+  .loader-screen.stage-2 .loader-form-square { opacity:0; }
+  .loader-screen.stage-2 .loader-form-rect {
+    opacity:1; animation:puuLoaderRect 300ms cubic-bezier(.65,.05,.35,1) both;
+  }
+  .loader-screen.stage-2 .loader-form-red {
+    opacity:1; animation:puuLoaderRed 300ms cubic-bezier(.65,.05,.35,1) 120ms both;
+  }
+  .loader-screen.stage-3 .loader-form-rect {
+    opacity:1; width:180px; height:54px;
+    transform:translate(-62%,-42%);
+  }
+  .loader-screen.stage-3 .loader-form-red {
+    opacity:1; transform:translate(50px,-15px) scale(1);
+  }
+  .loader-screen.stage-3 .loader-form-vertical {
+    opacity:1; animation:puuLoaderVertical 350ms cubic-bezier(.65,.05,.35,1) both;
+  }
+  .loader-screen.stage-3 .loader-form-ochre {
+    opacity:1; animation:puuLoaderOchre 350ms cubic-bezier(.65,.05,.35,1) 90ms both;
+  }
+  .loader-screen.stage-4 .loader-form-rect {
+    opacity:1; width:168px; height:48px;
+    transform:translate(-58%, -72%) rotate(-3deg);
+  }
+  .loader-screen.stage-4 .loader-form-red {
+    opacity:1; transform:translate(96px,-104px) scale(1);
+  }
+  .loader-screen.stage-4 .loader-form-vertical {
+    opacity:1; width:38px; height:132px;
+    transform:translate(-132px,-8%) scaleY(1);
+  }
+  .loader-screen.stage-4 .loader-form-ochre {
+    opacity:1; transform:translate(72px,92px) scale(1) rotate(20deg);
+  }
+  .loader-screen.stage-5 .loader-form-rect {
+    opacity:0; transform:translate(-58%, -72%) scaleX(.75) rotate(-3deg);
+  }
+  .loader-screen.stage-5 .loader-form-red {
+    opacity:0; transform:translate(96px,-104px) translateX(100px) scale(.4);
+  }
+  .loader-screen.stage-5 .loader-form-vertical {
+    opacity:0; transform:translate(-132px,-8%) scaleY(.15);
+  }
+  .loader-screen.stage-5 .loader-form-ochre {
+    opacity:0; transform:translate(72px,92px) translateY(120px) scale(.4);
+  }
+  @keyframes puuLoaderSquare {
+    0% { transform:translate(-50%,-50%) scale(0); }
+    100% { transform:translate(-50%,-50%) scale(1); }
+  }
+  @keyframes puuLoaderRect {
+    0% { opacity:1; width:54px; height:54px; transform:translate(-50%,-50%) scaleX(1); }
+    100% { opacity:1; width:180px; height:54px; transform:translate(-62%,-42%) scaleX(1); }
+  }
+  @keyframes puuLoaderRed {
+    0% { opacity:0; transform:translate(20px,-15px) scale(0); }
+    100% { opacity:1; transform:translate(50px,-15px) scale(1); }
+  }
+  @keyframes puuLoaderVertical {
+    0% { opacity:0; transform:translate(-50%,-50%) translateY(-90px) scaleY(.25); }
+    100% { opacity:1; width:44px; height:132px; transform:translate(-132px,-8%) scaleY(1); }
+  }
+  @keyframes puuLoaderOchre {
+    0% { opacity:0; transform:translate(-50%,-50%) translate(84px,56px) scale(0); }
+    100% { opacity:1; transform:translate(72px,92px) scale(1) rotate(20deg); }
+  }
   .loader-skip {
     position:absolute; right:28px; bottom:24px; border:0;
     border-bottom:1px solid var(--black); background:transparent; color:var(--text);
@@ -800,9 +902,11 @@ body.dark-theme .dark-art-image { display:block; }
 
 <div class="loader-screen" id="loader">
   <div class="zero-form" aria-hidden="true">
-    <svg viewBox="0 0 220 220" role="img" aria-label="PUU form">
-      <path id="zeroFormShape" d=""></path>
-    </svg>
+    <span class="loader-form-square"></span>
+    <span class="loader-form-rect"></span>
+    <span class="loader-form-vertical"></span>
+    <span class="loader-form-red"></span>
+    <span class="loader-form-ochre"></span>
   </div>
   <button class="loader-skip" id="loaderSkip" type="button">SKIP / SKIP</button>
 </div>
@@ -918,67 +1022,10 @@ body.dark-theme .dark-art-image { display:block; }
 
 <script>
 document.querySelectorAll('img').forEach(function(image){ image.decoding='async'; image.referrerPolicy='no-referrer'; });
-function puuEase(value) {
-  return value < .5 ? 4 * value * value * value : 1 - Math.pow(-2 * value + 2, 3) / 2;
-}
-
-function puuPointInPolygon(point, polygon) {
-  var inside = false;
-  for (var i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
-    var a = polygon[i], b = polygon[j];
-    var crossed = ((a.y > point.y) !== (b.y > point.y)) &&
-      (point.x < (b.x - a.x) * (point.y - a.y) / (b.y - a.y) + a.x);
-    if(crossed) inside = !inside;
-  }
-  return inside;
-}
-
-function puuBoundaryPoints(polygon, count) {
-  var points = [];
-  var cx = 110, cy = 110;
-  for(var i = 0; i < count; i++) {
-    var angle = -Math.PI / 2 + i * Math.PI * 2 / count;
-    var dx = Math.cos(angle), dy = Math.sin(angle);
-    var lo = 0, hi = 170;
-    for(var step = 0; step < 18; step++) {
-      var mid = (lo + hi) / 2;
-      var point = {x: cx + dx * mid, y: cy + dy * mid};
-      if(puuPointInPolygon(point, polygon)) lo = mid;
-      else hi = mid;
-    }
-    points.push({x: cx + dx * lo, y: cy + dy * lo});
-  }
-  return points;
-}
-
-function puuCirclePoints(count) {
-  var points = [];
-  for(var i = 0; i < count; i++) {
-    var angle = -Math.PI / 2 + i * Math.PI * 2 / count;
-    points.push({x: 110 + Math.cos(angle) * 70, y: 110 + Math.sin(angle) * 70});
-  }
-  return points;
-}
-
-function puuPath(points) {
-  var commands = points.map(function(p, i) {
-    return (i === 0 ? 'M' : 'L') + p.x.toFixed(2) + ' ' + p.y.toFixed(2);
-  });
-  return commands.join(' ') + ' Z';
-}
-
-function puuInterpolatePoints(a, b, amount) {
-  amount = puuEase(amount);
-  return a.map(function(p, i) {
-    return {x: p.x + (b[i].x - p.x) * amount, y: p.y + (b[i].y - p.y) * amount};
-  });
-}
-
 function puuRunZeroForm() {
   var loader = document.getElementById('loader');
-  var shape = document.getElementById('zeroFormShape');
   var skip = document.getElementById('loaderSkip');
-  if(!loader || !shape) return;
+  if(!loader) return;
 
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
      sessionStorage.getItem('puu-zero-form-seen') === '1') {
@@ -986,61 +1033,31 @@ function puuRunZeroForm() {
     return;
   }
 
-  var count = 96;
-  var square = puuBoundaryPoints([
-    {x:40,y:40},{x:180,y:40},{x:180,y:180},{x:40,y:180}
-  ], count);
-  var cross = puuBoundaryPoints([
-    {x:82,y:12},{x:138,y:12},{x:138,y:82},{x:208,y:82},
-    {x:208,y:138},{x:138,y:138},{x:138,y:208},{x:82,y:208},
-    {x:82,y:138},{x:12,y:138},{x:12,y:82},{x:82,y:82}
-  ], count);
-  var circle = puuCirclePoints(count);
-  var start = performance.now();
-  var duration = 2000;
   var finished = false;
+  var timers = [];
 
   function finish() {
     if(finished) return;
     finished = true;
+    timers.forEach(function(timer){ clearTimeout(timer); });
     try { sessionStorage.setItem('puu-zero-form-seen','1'); } catch(e) {}
     loader.classList.add('hidden');
   }
 
   if(skip) skip.addEventListener('click', finish, {once:true});
-
-  function frame(now) {
-    if(finished) return;
-    var t = Math.min(1, (now - start) / duration);
-    var points, scale = 1, rotation = 0, opacity = 1;
-
-    if(t < 0.20) {
-      points = square;
-    } else if(t < 0.48) {
-      points = puuInterpolatePoints(square, cross, (t - .20) / .28);
-      rotation = puuEase((t - .20) / .28) * 4;
-    } else if(t < 0.70) {
-      points = puuInterpolatePoints(cross, circle, (t - .48) / .22);
-      rotation = 4 - puuEase((t - .48) / .22) * 4;
-    } else if(t < 0.84) {
-      points = circle;
-    } else {
-      var reveal = puuEase((t - .84) / .16);
-      points = circle;
-      scale = 1 - reveal * .28;
-      opacity = 1 - reveal;
-    }
-
-    shape.setAttribute('d', puuPath(points));
-    shape.style.transform = 'rotate(' + rotation.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
-    shape.style.opacity = opacity.toFixed(3);
-
-    if(t >= 1) finish();
-    else requestAnimationFrame(frame);
+  function stage(name, delay) {
+    timers.push(setTimeout(function(){
+      loader.classList.remove('stage-1','stage-2','stage-3','stage-4','stage-5');
+      loader.classList.add(name);
+    }, delay));
   }
 
-  shape.setAttribute('d', puuPath(square));
-  requestAnimationFrame(frame);
+  loader.classList.add('stage-1');
+  stage('stage-2', 150);
+  stage('stage-3', 450);
+  stage('stage-4', 800);
+  stage('stage-5', 1250);
+  timers.push(setTimeout(finish, 1650));
 }
 
 puuRunZeroForm();
