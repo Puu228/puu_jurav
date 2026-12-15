@@ -64,25 +64,44 @@
   .loader-screen {
     position: fixed; inset: 0; background: var(--bg);
     z-index: 9999; display: flex; align-items: center; justify-content: center;
-    transition: opacity 0.8s ease, visibility 0.8s;
+    transition: opacity 520ms cubic-bezier(.65,.05,.35,1), visibility 520ms;
   }
-  .loader-screen.hidden { opacity: 0; visibility: hidden; }
+  .loader-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  .zero-form { width:220px; height:220px; display:grid; place-items:center; }
+  .zero-form svg { width:220px; height:220px; overflow:visible; }
+  #zeroFormShape { fill:var(--black); transform-origin:110px 110px; }
+  .loader-skip {
+    position:absolute; right:28px; bottom:24px; border:0;
+    border-bottom:1px solid var(--black); background:transparent; color:var(--text);
+    padding:7px 1px 5px; font:9px var(--micro); letter-spacing:.12em; text-transform:uppercase;
+  }
   .puu-transition {
     position: fixed; inset: 0; z-index: 3000; pointer-events: none;
-    visibility: hidden; opacity: 0;
+    visibility: hidden; opacity: 0; background: transparent;
   }
   .puu-transition::before,
   .puu-transition::after {
-    content: ""; position: absolute; inset: 0;
-    transform: translateX(-102%);
+    content: ""; position: absolute; left:50%; top:50%;
+    opacity:0; transform:translate(-50%,-50%);
   }
-  .puu-transition::before { background: var(--black); }
+  .puu-transition::before { width:34px; height:34px; background:var(--black); }
   .puu-transition::after {
-    width: 32vw; right: auto; background: var(--red);
+    width:34px; height:34px; border-radius:50%; background:var(--red);
   }
   .puu-transition.is-active { visibility: visible; opacity: 1; }
-  .puu-transition.is-active::before { animation: puuWipe 600ms cubic-bezier(.65,.05,.35,1); }
-  .puu-transition.is-active::after { animation: puuWipeRed 600ms cubic-bezier(.65,.05,.35,1); }
+  .puu-transition.is-active::before { animation: puuTransitionSquare 350ms cubic-bezier(.65,.05,.35,1) both; }
+  .puu-transition.is-active::after { animation: puuTransitionCircle 350ms cubic-bezier(.65,.05,.35,1) 140ms both; }
+  @keyframes puuTransitionSquare {
+    0% { opacity:0; transform:translate(-50%,-50%) scale(.35); }
+    24% { opacity:1; transform:translate(-50%,-50%) scale(1); }
+    52% { opacity:1; transform:translate(-50%,-50%) scaleX(5) scaleY(.25); }
+    100% { opacity:0; transform:translate(-50%,-50%) scaleX(8) scaleY(.08); }
+  }
+  @keyframes puuTransitionCircle {
+    0% { opacity:0; transform:translate(-50%,-50%) scale(.2); }
+    45% { opacity:.9; transform:translate(-50%,-50%) scale(1); }
+    100% { opacity:0; transform:translate(-50%,-50%) scale(1.35); }
+  }
   .puu-transition .puu-square,
   .puu-transition .puu-cross,
   .puu-transition .puu-circle {
@@ -228,6 +247,11 @@
   @keyframes puuCardReveal {
     0% { opacity: 0; transform: translateY(8px) scale(.985); }
     100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .page.puu-language-fade { animation:puuLanguageFade 180ms ease-out both; }
+  @keyframes puuLanguageFade {
+    0% { opacity:.72; }
+    100% { opacity:1; }
   }
 
   /* ГЛАВНАЯ */
@@ -464,23 +488,6 @@
     object-fit: contain;
     image-rendering: auto;
     border: 4px solid var(--black);
-    transform-origin: var(--puu-origin-x, 50%) var(--puu-origin-y, 50%);
-    opacity: 0;
-  }
-  .lightbox.open img {
-    animation: puuPhotoOpen 360ms cubic-bezier(.65,.05,.35,1) both;
-  }
-  .lightbox.is-closing img {
-    opacity: 1;
-    animation: puuPhotoClose 260ms cubic-bezier(.65,.05,.35,1) both;
-  }
-  @keyframes puuPhotoOpen {
-    0% { opacity: 0; transform: scale(.94); }
-    100% { opacity: 1; transform: scale(1); }
-  }
-  @keyframes puuPhotoClose {
-    0% { opacity: 1; transform: scale(1); }
-    100% { opacity: 0; transform: scale(.96); }
   }
   .lightbox .lb-caption {
     position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
@@ -792,7 +799,12 @@ body.dark-theme .dark-art-image { display:block; }
 <body>
 
 <div class="loader-screen" id="loader">
-  <div class="malevich-square"></div>
+  <div class="zero-form" aria-hidden="true">
+    <svg viewBox="0 0 220 220" role="img" aria-label="PUU form">
+      <path id="zeroFormShape" d=""></path>
+    </svg>
+  </div>
+  <button class="loader-skip" id="loaderSkip" type="button">SKIP / SKIP</button>
 </div>
 
 <nav class="main-menu">
@@ -906,11 +918,132 @@ body.dark-theme .dark-art-image { display:block; }
 
 <script>
 document.querySelectorAll('img').forEach(function(image){ image.decoding='async'; image.referrerPolicy='no-referrer'; });
-window.addEventListener('load', function() {
-  setTimeout(function() {
-    document.getElementById('loader').classList.add('hidden');
-  }, 500);
-});
+function puuEase(value) {
+  return value < .5 ? 4 * value * value * value : 1 - Math.pow(-2 * value + 2, 3) / 2;
+}
+
+function puuPointInPolygon(point, polygon) {
+  var inside = false;
+  for (var i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+    var a = polygon[i], b = polygon[j];
+    var crossed = ((a.y > point.y) !== (b.y > point.y)) &&
+      (point.x < (b.x - a.x) * (point.y - a.y) / (b.y - a.y) + a.x);
+    if(crossed) inside = !inside;
+  }
+  return inside;
+}
+
+function puuBoundaryPoints(polygon, count) {
+  var points = [];
+  var cx = 110, cy = 110;
+  for(var i = 0; i < count; i++) {
+    var angle = -Math.PI / 2 + i * Math.PI * 2 / count;
+    var dx = Math.cos(angle), dy = Math.sin(angle);
+    var lo = 0, hi = 170;
+    for(var step = 0; step < 18; step++) {
+      var mid = (lo + hi) / 2;
+      var point = {x: cx + dx * mid, y: cy + dy * mid};
+      if(puuPointInPolygon(point, polygon)) lo = mid;
+      else hi = mid;
+    }
+    points.push({x: cx + dx * lo, y: cy + dy * lo});
+  }
+  return points;
+}
+
+function puuCirclePoints(count) {
+  var points = [];
+  for(var i = 0; i < count; i++) {
+    var angle = -Math.PI / 2 + i * Math.PI * 2 / count;
+    points.push({x: 110 + Math.cos(angle) * 70, y: 110 + Math.sin(angle) * 70});
+  }
+  return points;
+}
+
+function puuPath(points) {
+  var commands = points.map(function(p, i) {
+    return (i === 0 ? 'M' : 'L') + p.x.toFixed(2) + ' ' + p.y.toFixed(2);
+  });
+  return commands.join(' ') + ' Z';
+}
+
+function puuInterpolatePoints(a, b, amount) {
+  amount = puuEase(amount);
+  return a.map(function(p, i) {
+    return {x: p.x + (b[i].x - p.x) * amount, y: p.y + (b[i].y - p.y) * amount};
+  });
+}
+
+function puuRunZeroForm() {
+  var loader = document.getElementById('loader');
+  var shape = document.getElementById('zeroFormShape');
+  var skip = document.getElementById('loaderSkip');
+  if(!loader || !shape) return;
+
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+     sessionStorage.getItem('puu-zero-form-seen') === '1') {
+    loader.classList.add('hidden');
+    return;
+  }
+
+  var count = 96;
+  var square = puuBoundaryPoints([
+    {x:40,y:40},{x:180,y:40},{x:180,y:180},{x:40,y:180}
+  ], count);
+  var cross = puuBoundaryPoints([
+    {x:82,y:12},{x:138,y:12},{x:138,y:82},{x:208,y:82},
+    {x:208,y:138},{x:138,y:138},{x:138,y:208},{x:82,y:208},
+    {x:82,y:138},{x:12,y:138},{x:12,y:82},{x:82,y:82}
+  ], count);
+  var circle = puuCirclePoints(count);
+  var start = performance.now();
+  var duration = 2000;
+  var finished = false;
+
+  function finish() {
+    if(finished) return;
+    finished = true;
+    try { sessionStorage.setItem('puu-zero-form-seen','1'); } catch(e) {}
+    loader.classList.add('hidden');
+  }
+
+  if(skip) skip.addEventListener('click', finish, {once:true});
+
+  function frame(now) {
+    if(finished) return;
+    var t = Math.min(1, (now - start) / duration);
+    var points, scale = 1, rotation = 0, opacity = 1;
+
+    if(t < 0.20) {
+      points = square;
+    } else if(t < 0.48) {
+      points = puuInterpolatePoints(square, cross, (t - .20) / .28);
+      rotation = puuEase((t - .20) / .28) * 4;
+    } else if(t < 0.70) {
+      points = puuInterpolatePoints(cross, circle, (t - .48) / .22);
+      rotation = 4 - puuEase((t - .48) / .22) * 4;
+    } else if(t < 0.84) {
+      points = circle;
+    } else {
+      var reveal = puuEase((t - .84) / .16);
+      points = circle;
+      scale = 1 - reveal * .28;
+      opacity = 1 - reveal;
+    }
+
+    shape.setAttribute('d', puuPath(points));
+    shape.style.transform = 'rotate(' + rotation.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
+    shape.style.opacity = opacity.toFixed(3);
+
+    if(t >= 1) finish();
+    else requestAnimationFrame(frame);
+  }
+
+  shape.setAttribute('d', puuPath(square));
+  requestAnimationFrame(frame);
+}
+
+puuRunZeroForm();
 
 var isDark = false;
 try {
@@ -1150,24 +1283,27 @@ var pageDistricts = document.getElementById('page-districts');
 var pageAlbum = document.getElementById('page-album');
 
 // ИСПРАВЛЕННАЯ ЛОГИКА ПЕРЕКЛЮЧЕНИЯ
+var puuTransitionLocked = false;
 function runPuuTransition(callback) {
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     callback();
     return;
   }
   var overlay = document.getElementById('puuTransition');
-  if(!overlay || overlay.classList.contains('is-active')) {
-    callback();
-    return;
-  }
+  if(!overlay || puuTransitionLocked) return;
+  puuTransitionLocked = true;
   overlay.classList.remove('is-active');
   void overlay.offsetWidth;
   overlay.classList.add('is-active');
-  setTimeout(callback, 180);
-  setTimeout(function(){ overlay.classList.remove('is-active'); }, 430);
+  setTimeout(callback, 140);
+  setTimeout(function(){
+    overlay.classList.remove('is-active');
+    puuTransitionLocked = false;
+  }, 360);
 }
 
 function showPage(page, withTransition) {
+  if(page.classList.contains('active') && withTransition) return;
   function switchPage() {
     pageHome.classList.remove('active');
     pageDistricts.classList.remove('active');
@@ -1205,7 +1341,7 @@ districts.forEach(function(d, index){
 
   var card = document.createElement('div');
   card.className = 'folder-card';
-  card.onclick = function(){ openAlbum(index); };
+  card.onclick = function(){ puuMicro(card); openAlbum(index); };
 
   card.innerHTML = `
     <div class="folder-cover">
@@ -1299,22 +1435,42 @@ lbImg.addEventListener('load', fitLightboxToNatural);
 window.addEventListener('resize', function(){ if(lb.classList.contains('open')) fitLightboxToNatural(); });
 
 var lbTransitionLocked = false;
+var lbSourceElement = null;
+var lbSourceRect = null;
 function openLightbox(photosArray, index, sourceElement){
   if(lb.classList.contains('open') || lbTransitionLocked) return;
   currentPhotos = photosArray;
   currentIndex = index;
+  lbSourceElement = sourceElement || null;
+  lbSourceRect = sourceElement && sourceElement.getBoundingClientRect
+    ? sourceElement.getBoundingClientRect()
+    : null;
 
   showLightboxPhoto(currentPhotos[currentIndex]);
 
   lb.classList.remove('is-closing');
-  if(sourceElement && sourceElement.getBoundingClientRect){
-    var rect = sourceElement.getBoundingClientRect();
-    lbImg.style.setProperty('--puu-origin-x', (rect.left + rect.width / 2 - window.innerWidth / 2) + 'px');
-    lbImg.style.setProperty('--puu-origin-y', (rect.top + rect.height / 2 - window.innerHeight / 2) + 'px');
-  }
   lb.classList.add('open');
   document.body.style.overflow = 'hidden';
   updateLightboxFavorite();
+
+  if(lbSourceRect && !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+     typeof lbImg.animate === 'function') {
+    requestAnimationFrame(function(){
+      var target = lbImg.getBoundingClientRect();
+      if(!target.width || !target.height) return;
+      var sx = lbSourceRect.width / target.width;
+      var sy = lbSourceRect.height / target.height;
+      var scale = Math.max(.08, Math.min(sx, sy, 1));
+      var dx = (lbSourceRect.left + lbSourceRect.width / 2) -
+               (target.left + target.width / 2);
+      var dy = (lbSourceRect.top + lbSourceRect.height / 2) -
+               (target.top + target.height / 2);
+      lbImg.animate([
+        {transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')', opacity:.18},
+        {transform:'translate(0,0) scale(1)', opacity:1}
+      ], {duration:360, easing:'cubic-bezier(.65,.05,.35,1)'});
+    });
+  }
 }
 
 function closeLb(){
@@ -1322,13 +1478,32 @@ function closeLb(){
   stopSlideshow();
   lbTransitionLocked = true;
   lb.classList.add('is-closing');
-  setTimeout(function(){
+  var finish = function(){
     lb.classList.remove('open');
     lb.classList.remove('is-closing');
     document.body.style.overflow = '';
     currentPhotos = [];
+    lbSourceElement = null;
+    lbSourceRect = null;
     lbTransitionLocked = false;
-  }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260);
+  };
+  var delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260;
+  if(lbSourceRect && typeof lbImg.animate === 'function' && delay) {
+    var target = lbImg.getBoundingClientRect();
+    var sx = lbSourceRect.width / target.width;
+    var sy = lbSourceRect.height / target.height;
+    var scale = Math.max(.08, Math.min(sx, sy, 1));
+    var dx = (lbSourceRect.left + lbSourceRect.width / 2) -
+             (target.left + target.width / 2);
+    var dy = (lbSourceRect.top + lbSourceRect.height / 2) -
+             (target.top + target.height / 2);
+    lbImg.animate([
+      {transform:'translate(0,0) scale(1)', opacity:1},
+      {transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')', opacity:.18}
+    ], {duration:260, easing:'cubic-bezier(.65,.05,.35,1)', fill:'forwards'}).onfinish = function(){ finish(); };
+  } else {
+    setTimeout(finish, delay);
+  }
 }
 
 function prevPhoto(){
@@ -1420,7 +1595,7 @@ function renderFolders(){
   if(!foldersContainer) return;
   foldersContainer.innerHTML='';
   districts.forEach(function(d,index){
-    const card=document.createElement('div'); card.className='folder-card'; card.onclick=()=>openAlbum(index);
+    const card=document.createElement('div'); card.className='folder-card'; card.onclick=()=>{ puuMicro(card); openAlbum(index); };
     const cover=document.createElement('div'); cover.className='folder-cover';
     const image=document.createElement('img'); applyPhoto(image, d.photos[0].id, 'cover'); image.alt=districtLabel(d.name); image.loading='lazy'; protectImage(image); cover.appendChild(image);
     const info=document.createElement('div'); info.className='folder-info';
@@ -1435,7 +1610,11 @@ function toggleFavorite(id, button){
   id = Number(id);
   if(favoriteIds.has(id)) favoriteIds.delete(id); else favoriteIds.add(id);
   saveFavorites();
-  if(button){ button.classList.toggle('is-fav', isFavorite(id)); button.textContent = isFavorite(id) ? '★' : '☆'; }
+  if(button){
+    button.classList.toggle('is-fav', isFavorite(id));
+    button.textContent = isFavorite(id) ? '★' : '☆';
+    puuMicro(button);
+  }
   if(lb.classList.contains('open')) updateLightboxFavorite();
   renderStats();
 }
@@ -1446,7 +1625,7 @@ function updateLightboxFavorite(){
   if(!b || !id) return;
   b.classList.toggle('is-fav', isFavorite(id));
   b.textContent = isFavorite(id) ? '★ SAVED' : '☆ SAVE FRAME';
-  b.onclick = () => toggleFavorite(id);
+  b.onclick = () => toggleFavorite(id, b);
 }
 function stopSlideshow(){ if(slideTimer){ clearInterval(slideTimer); slideTimer=null; } document.body.classList.remove('slideshow-active'); }
 function startSlideshow(records){
@@ -1493,6 +1672,13 @@ function renderMapList(){
 }
 function setLanguage(next){
   puuMicro(document.getElementById('langToggle'));
+  var activePage = document.querySelector('.page.active');
+  if(activePage){
+    activePage.classList.remove('puu-language-fade');
+    void activePage.offsetWidth;
+    activePage.classList.add('puu-language-fade');
+    setTimeout(function(){ activePage.classList.remove('puu-language-fade'); }, 200);
+  }
   lang=next;
   document.documentElement.lang=lang;
   const aboutText=document.getElementById('aboutText');
@@ -1593,7 +1779,6 @@ openAlbum = function(index){
   district.photos.forEach((p,i)=>appendPhotoCard({...p,src:photoSrc(p.id)},i));
   showPage(pageAlbum, true);
 };
-document.getElementById('lbFavorite').addEventListener('click',()=>{});
 renderLatest(); renderMapList(); renderStats();
 
 // OpenStreetMap + Leaflet: markers indicate approximate district centres.
