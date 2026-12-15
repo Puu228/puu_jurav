@@ -768,7 +768,20 @@ var img = {
   39: "https://i.ibb.co/j9LKCkwY/20260927-223732-COLLAGE.jpg",
   40: "https://i.ibb.co/JF2jkWkY/20261123-004332-COLLAGE.jpg",
   41: "https://i.ibb.co/R4CRkhtH/IMG-e3579547-fba0-45f9-a914-8c5b0da319fd.webp",
-  42: "https://i.ibb.co/JRMktyQB/6467-1.jpg" 
+   42: "https://i.ibb.co/JRMktyQB/6467-1.jpg",
+   43: "photos/043-1200.webp",
+   44: "photos/044-1200.webp",
+   45: "photos/045-1200.webp",
+   46: "photos/046-1200.webp",
+   47: "photos/047-1200.webp",
+   48: "photos/048-1200.webp",
+   49: "photos/049-original.jpg",
+   50: "photos/050-original.jpg",
+   51: "photos/051-original.jpg",
+   52: "photos/052-original.jpg",
+   53: "photos/053-original.jpg",
+   54: "photos/054-original.jpg",
+   55: "photos/055-original.jpg"
 };
 
 /* ============================================================================
@@ -820,6 +833,19 @@ var hq = {
   38: { src: "photos/038-2000.webp", w: 2000, md: "photos/038-1200.webp", mw: 1200 },
   39: { src: "photos/039-1125.webp", w: 1125, md: "photos/039-675.webp", mw: 675 },
   42: { src: "photos/042-2000.webp", w: 2000, md: "photos/042-1200.webp", mw: 1200 },
+  43: { src: "photos/043-2000.webp", w: 2000, md: "photos/043-1200.webp", mw: 1200 },
+  44: { src: "photos/044-2000.webp", w: 1506, md: "photos/044-1200.webp", mw: 904 },
+  45: { src: "photos/045-2000.webp", w: 1145 },
+  46: { src: "photos/046-2000.webp", w: 808 },
+  47: { src: "photos/047-2000.webp", w: 1329, md: "photos/047-1200.webp", mw: 797 },
+  48: { src: "photos/048-2000.webp", w: 1600, md: "photos/048-1200.webp", mw: 960 },
+  49: { src: "photos/049-original.jpg", w: 6000, md: "photos/049-1200-lossless.webp", mw: 1200 },
+  50: { src: "photos/050-original.jpg", w: 6000, md: "photos/050-1200-lossless.webp", mw: 1200 },
+  51: { src: "photos/051-original.jpg", w: 6000, md: "photos/051-1200-lossless.webp", mw: 1200 },
+  52: { src: "photos/052-original.jpg", w: 6000, md: "photos/052-1200-lossless.webp", mw: 1200 },
+  53: { src: "photos/053-original.jpg", w: 6000, md: "photos/053-1200-lossless.webp", mw: 1200 },
+  54: { src: "photos/054-original.jpg", w: 6000, md: "photos/054-1200-lossless.webp", mw: 1200 },
+  55: { src: "photos/055-original.jpg", w: 2974, md: "photos/055-1200-lossless.webp", mw: 959 },
 /* HQ:END */
 };
 
@@ -883,12 +909,13 @@ function applyPhoto(image, id, kind){
 
 var districts = [
   {name:"Василеостровский", photos:[ {id:8, caption:"Василеостровская"}, {id:34, caption:"Василеостровская"} ]},
-  {name:"Адмиралтейский", photos:[ {id:4, caption:"Сенная площадь"}, {id:5, caption:"Сенная площадь"}, {id:11, caption:"Балтийская"}, {id:19, caption:"Адмиралтейская"}, {id:23, caption:"Международная"}, {id:27, caption:"Адмиралтейская"}, {id:32, caption:"Сенная площадь"}, {id:33, caption:"Сенная площадь"}, {id:35, caption:"Адмиралтейская"} ]},
+  {name:"Адмиралтейский", photos:[ {id:4, caption:"Сенная площадь"}, {id:5, caption:"Сенная площадь"}, {id:11, caption:"Балтийская"}, {id:19, caption:"Адмиралтейская"}, {id:23, caption:"Международная"}, {id:27, caption:"Адмиралтейская"}, {id:32, caption:"Сенная площадь"}, {id:33, caption:"Сенная площадь"}, {id:35, caption:"Адмиралтейская"}, {id:43, caption:"Адмиралтейская"}, {id:44, caption:"Адмиралтейская"}, {id:45, caption:"Адмиралтейская"}, {id:46, caption:"Адмиралтейская"}, {id:47, caption:"Адмиралтейская"}, {id:48, caption:"Адмиралтейская"} ]},
   {name:"Московский", photos:[ {id:3, caption:"Парк Победы"}, {id:18, caption:"Парк Победы"}, {id:20, caption:"Проспект Славы"}, {id:21, caption:"Московские ворота"}, {id:22, caption:"Проспект Славы"}, {id:26, caption:"Электросила"}, {id:28, caption:"Электросила"}, {id:30, caption:"Электросила"}, {id:38, caption:"Электросила"} ]},
   {name:"Приморский", photos:[ {id:29, caption:"Чёрная речка"}, {id:36, caption:"Беговая"}, {id:37, caption:"Чёрная речка"}, {id:39, caption:"Беговая"} ]},
   {name:"Ленинградская обл.", photos:[ {id:1, caption:"Лен. область"}, {id:31, caption:"Лен. область"} ]},
-  {name:"Канонерский остров", photos:[ {id:6, caption:"Канонерский"}, {id:7, caption:"Канонерский"}, {id:9, caption:"Канонерский"}, {id:10, caption:"Канонерский"}, {id:12, caption:"Канонерский"}, {id:13, caption:"Канонерский"}, {id:14, caption:"Канонерский"}, {id:15, caption:"Канонерский"}, {id:16, caption:"Канонерский"}, {id:17, caption:"Канонерский"}, {id:40, caption:"Канонерский"} ]},
-  {name:"Вне", photos:[ {id:24, caption:"СПб"}, {id:25, caption:"СПб"}, {id:42, caption:"СПб"} ]}
+  {name:"Канонерский остров", photos:[ {id:6, caption:"Канонерский"}, {id:7, caption:"Канонерский"}, {id:9, caption:"Канонерский"}, {id:10, caption:"Канонерский"}, {id:12, caption:"Канонерский"}, {id:13, caption:"Канонерский"}, {id:14, caption:"Канонерский"}, {id:15, caption:"Канонерский"}, {id:16, caption:"Канонерский"}, {id:17, caption:"Канонерский"}, {id:40, caption:"Канонерский"}, {id:49, caption:"Канонерский"}, {id:50, caption:"Канонерский"}, {id:51, caption:"Канонерский"}, {id:52, caption:"Канонерский"}, {id:53, caption:"Канонерский"}, {id:54, caption:"Канонерский"}, {id:55, caption:"Канонерский"} ]},
+  {name:"Вне", photos:[ {id:24, caption:"СПб"}, {id:25, caption:"СПб"}, {id:42, caption:"СПб"} ]},
+  {name:"Фрунзенский район", photos:[ {id:23, caption:"Международная"} ]}
 ];
 
 var btnHome = document.getElementById('btn-home');
@@ -1079,7 +1106,7 @@ const translations = {
 const districtNames = {
   'Василеостровский':'Vasileostrovsky', 'Адмиралтейский':'Admiralteysky',
   'Московский':'Moskovsky', 'Приморский':'Primorsky',
-  'Ленинградская обл.':'Leningrad Region', 'Канонерский остров':'Kanonersky Island', 'Вне':'Outside Saint Petersburg'
+  'Ленинградская обл.':'Leningrad Region', 'Канонерский остров':'Kanonersky Island', 'Вне':'Outside Saint Petersburg', 'Фрунзенский район':'Frunzensky District'
 };
 const captionNames = {
   'Василеостровская':'Vasileostrovskaya', 'Сенная площадь':'Sennaya Square',
@@ -1303,7 +1330,8 @@ function ensureDistrictMap(){
     {index:1, name:'Адмиралтейский', lat:59.915, lng:30.292},
     {index:2, name:'Московский', lat:59.858, lng:30.322},
     {index:3, name:'Приморский', lat:59.995, lng:30.255},
-    {index:5, name:'Канонерский остров', lat:59.888, lng:30.205}
+    {index:5, name:'Канонерский остров', lat:59.888, lng:30.205},
+    {index:7, name:'Фрунзенский район', lat:59.872, lng:30.379}
   ];
   mappedDistricts.forEach(function(place){
     const marker = L.circleMarker([place.lat, place.lng], {
