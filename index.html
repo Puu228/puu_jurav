@@ -232,6 +232,12 @@
     gap: 20px; 
   }
   .photo-card { display: flex; flex-direction: column; cursor: pointer; }
+  .photo-card img,
+  .folder-cover img,
+  .latest-item img {
+    content-visibility: auto;
+    contain-intrinsic-size: 300px 225px;
+  }
   
   .photo-card img { 
     width: 100%; 
@@ -892,7 +898,8 @@ function applyPhoto(image, id, kind){
   /* HQ-файл — основной источник. Ставим его и в src, и в srcset,
      чтобы при его отсутствии ошибка приходила на один и тот же URL
      и откат на imgbb срабатывал предсказуемо. */
-  image.src = (h && h.src) ? h.src : base;
+  var cardSource = (h && h.md) ? h.md : ((h && h.src) ? h.src : base);
+  image.src = isFull ? ((h && h.src) ? h.src : base) : cardSource;
   if (!isFull && h && h.src){
     var ss = photoSrcset(id);
     if (ss){
@@ -986,7 +993,7 @@ function openAlbum(index) {
     item.className = 'photo-card';
 
     var image = document.createElement('img');
-    image.src = realSrc;
+    applyPhoto(image, p.id, 'card');
     image.alt = p.caption;
     image.loading = 'lazy'; protectImage(image);
     image.onclick = function(){ openLightbox(currentAlbumPhotos, localIdx); };
@@ -1022,6 +1029,7 @@ var currentIndex = 0;
      размера файла, чтобы не получать мыло на весь экран. */
 function showLightboxPhoto(record){
   if(!record) return;
+  lbImg.fetchPriority='high';
   lbImg.style.maxWidth = '';
   lbImg.style.maxHeight = '';
   lbImg.removeAttribute('srcset');
@@ -1118,6 +1126,7 @@ const captionNames = {
 };
 function protectImage(image, kind='photo'){
   image.decoding='async';
+  if(!image.hasAttribute('fetchpriority')) image.fetchPriority='low';
   image.referrerPolicy='no-referrer';
   image.addEventListener('error', function(){
     const alt = image.dataset.fallbackSrc;
